@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string
+          actor_name: string | null
+          created_at: string
+          details: Json
+          id: string
+          target_user: string | null
+        }
+        Insert: {
+          action: string
+          actor_id: string
+          actor_name?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          target_user?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          actor_name?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          target_user?: string | null
+        }
+        Relationships: []
+      }
       bets: {
         Row: {
           amount: number
@@ -111,6 +141,20 @@ export type Database = {
     Functions: {
       claim_daily_bonus: { Args: never; Returns: number }
       current_round: { Args: never; Returns: number }
+      get_leaderboard: {
+        Args: { _limit?: number }
+        Returns: {
+          display_name: string
+          earned: number
+          is_me: boolean
+          rank: number
+          user_id: string
+        }[]
+      }
+      has_any_role: {
+        Args: { _roles: Database["public"]["Enums"]["app_role"][] }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -123,6 +167,44 @@ export type Database = {
         Returns: undefined
       }
       settle_rounds: { Args: never; Returns: undefined }
+      staff_adjust_credits: {
+        Args: { _delta: number; _reason: string; _user: string }
+        Returns: undefined
+      }
+      staff_list_players: {
+        Args: { _search?: string }
+        Returns: {
+          created_at: string
+          credits: number
+          display_name: string
+          id: string
+          roles: Database["public"]["Enums"]["app_role"][]
+        }[]
+      }
+      staff_round_stats: {
+        Args: { _limit?: number }
+        Returns: {
+          paid: number
+          picks: number
+          result: string
+          round_no: number
+          settled_at: string
+          staked: number
+        }[]
+      }
+      staff_set_role: {
+        Args: {
+          _grant: boolean
+          _role: Database["public"]["Enums"]["app_role"]
+          _user: string
+        }
+        Returns: undefined
+      }
+      staff_settle_now: { Args: never; Returns: undefined }
+      write_audit: {
+        Args: { _action: string; _details: Json; _target: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "support" | "game_manager" | "admin" | "super_admin" | "auditor"
