@@ -97,14 +97,14 @@ function Play() {
 
   async function bet(color: Color) {
     const { error } = await supabase.rpc("place_bet", { _color: color, _amount: amount });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`${amount} on ${color}`);
     refresh();
   }
 
   async function bonus() {
     const { error } = await supabase.rpc("claim_daily_bonus");
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("+500 credits");
     refresh();
   }
