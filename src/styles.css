@@ -142,3 +142,38 @@
     color: var(--color-foreground);
   }
 }
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.16 0.03 285);
+  --foreground: oklch(0.97 0.01 285);
+  --card: oklch(0.21 0.04 285);
+  --card-foreground: oklch(0.97 0.01 285);
+  --popover: oklch(0.21 0.04 285);
+  --popover-foreground: oklch(0.97 0.01 285);
+  --primary: oklch(0.86 0.17 92);
+  --primary-foreground: oklch(0.18 0.03 285);
+  --secondary: oklch(0.27 0.05 285);
+  --secondary-foreground: oklch(0.97 0.01 285);
+  --muted: oklch(0.25 0.04 285);
+  --muted-foreground: oklch(0.72 0.04 285);
+  --accent: oklch(0.3 0.06 285);
+  --accent-foreground: oklch(0.97 0.01 285);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.86 0.17 92);
+  --game-red: oklch(0.63 0.23 25);
+  --game-green: oklch(0.7 0.19 150);
+  --game-violet: oklch(0.6 0.24 300);
+}
+
+@theme inline {
+  --color-game-red: var(--game-red);
+  --color-game-green: var(--game-green);
+  --color-game-violet: var(--game-violet);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+body { font-family: var(--font-sans); }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
