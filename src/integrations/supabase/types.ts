@@ -14,16 +14,118 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bets: {
+        Row: {
+          amount: number
+          color: string
+          created_at: string
+          id: string
+          payout: number | null
+          round_no: number
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          color: string
+          created_at?: string
+          id?: string
+          payout?: number | null
+          round_no: number
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          color?: string
+          created_at?: string
+          id?: string
+          payout?: number | null
+          round_no?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          credits: number
+          display_name: string
+          id: string
+          last_bonus_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          credits?: number
+          display_name?: string
+          id: string
+          last_bonus_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          credits?: number
+          display_name?: string
+          id?: string
+          last_bonus_at?: string | null
+        }
+        Relationships: []
+      }
+      rounds: {
+        Row: {
+          result: string | null
+          round_no: number
+          settled_at: string | null
+        }
+        Insert: {
+          result?: string | null
+          round_no: number
+          settled_at?: string | null
+        }
+        Update: {
+          result?: string | null
+          round_no?: number
+          settled_at?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_daily_bonus: { Args: never; Returns: number }
+      current_round: { Args: never; Returns: number }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      place_bet: {
+        Args: { _amount: number; _color: string }
+        Returns: undefined
+      }
+      settle_rounds: { Args: never; Returns: undefined }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "support" | "game_manager" | "admin" | "super_admin" | "auditor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +252,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["support", "game_manager", "admin", "super_admin", "auditor"],
+    },
   },
 } as const
