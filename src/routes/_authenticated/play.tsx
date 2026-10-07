@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -128,6 +128,8 @@ function Play() {
             <div className="rounded-full bg-secondary px-4 py-2 text-sm font-bold">
               <span className="text-primary">{profile.data?.credits ?? "—"}</span> credits
             </div>
+            <Link to="/leaderboard" className="text-sm font-bold text-primary">Leaderboard</Link>
+            <Link to="/staff" className="text-sm font-bold text-muted-foreground">Staff</Link>
             <Button size="sm" variant="ghost" onClick={signOut}>Sign out</Button>
           </div>
         </header>
