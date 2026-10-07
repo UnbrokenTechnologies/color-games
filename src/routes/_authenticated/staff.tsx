@@ -55,7 +55,7 @@ function Staff() {
   return (
     <Shell>
       <p className="text-sm text-muted-foreground">Your roles: {roles.data.map((r) => ROLE_LABEL[r]).join(", ")}</p>
-      <Tabs defaultValue={tabs[0]?.id} className="mt-4">
+      <Tabs defaultValue={tabs[0]?.id ?? "players"} className="mt-4">
         <TabsList>{tabs.map((t) => <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>)}</TabsList>
         {tabs.map((t) => <TabsContent key={t.id} value={t.id}>{t.el}</TabsContent>)}
       </Tabs>
@@ -95,13 +95,13 @@ function Players({ canAdjust, canRoles }: { canAdjust: boolean; canRoles: boolea
     const reason = prompt("Reason (saved in the audit log):");
     if (!reason) return;
     const { error } = await supabase.rpc("staff_adjust_credits", { _user: id, _delta: parseInt(d, 10), _reason: reason });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Credits updated");
     qc.invalidateQueries({ queryKey: ["staff-players"] });
   }
   async function setRole(id: string, role: Role, grant: boolean) {
     const { error } = await supabase.rpc("staff_set_role", { _user: id, _role: role, _grant: grant });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(grant ? "Role granted" : "Role removed");
     qc.invalidateQueries();
   }
@@ -155,7 +155,7 @@ function Rounds({ canSettle }: { canSettle: boolean }) {
   });
   async function settle() {
     const { error } = await supabase.rpc("staff_settle_now");
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Pending rounds settled");
     qc.invalidateQueries({ queryKey: ["staff-rounds"] });
   }
