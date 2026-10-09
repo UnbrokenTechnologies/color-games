@@ -128,6 +128,7 @@ function Play() {
             <div className="rounded-full bg-secondary px-4 py-2 text-sm font-bold">
               <span className="text-primary">{profile.data?.credits ?? "—"}</span> credits
             </div>
+            <Link to="/wallet" className="text-sm font-bold text-primary">Wallet</Link>
             <Link to="/leaderboard" className="text-sm font-bold text-primary">Leaderboard</Link>
             <Link to="/staff" className="text-sm font-bold text-muted-foreground">Staff</Link>
             <Button size="sm" variant="ghost" onClick={signOut}>Sign out</Button>
