@@ -129,6 +129,7 @@ function Play() {
               <span className="text-primary">{profile.data?.credits ?? "—"}</span> credits
             </div>
             <Link to="/wallet" className="text-sm font-bold text-primary">Wallet</Link>
+            <Link to="/history" className="text-sm font-bold text-primary">History</Link>
             <Link to="/leaderboard" className="text-sm font-bold text-primary">Leaderboard</Link>
             <Link to="/staff" className="text-sm font-bold text-muted-foreground">Staff</Link>
             <Button size="sm" variant="ghost" onClick={signOut}>Sign out</Button>
@@ -183,7 +184,10 @@ function Play() {
         </section>
 
         <section className="mt-4 rounded-3xl border bg-card p-5">
-          <h2 className="font-display text-lg font-bold">My picks</h2>
+          <h2 className="flex items-center justify-between font-display text-lg font-bold">
+            My picks
+            <Link to="/history" className="text-sm font-bold text-primary">View all</Link>
+          </h2>
           <ul className="mt-3 divide-y">
             {bets.data?.length ? bets.data.map((b) => (
               <li key={b.id} className="flex items-center justify-between py-2 text-sm">
