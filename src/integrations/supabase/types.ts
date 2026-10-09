@@ -74,6 +74,33 @@ export type Database = {
         }
         Relationships: []
       }
+      credit_events: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          kind: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          kind: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          kind?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -149,6 +176,15 @@ export type Database = {
           is_me: boolean
           rank: number
           user_id: string
+        }[]
+      }
+      get_wallet_history: {
+        Args: { _limit?: number }
+        Returns: {
+          amount: number
+          created_at: string
+          kind: string
+          note: string
         }[]
       }
       has_any_role: {
