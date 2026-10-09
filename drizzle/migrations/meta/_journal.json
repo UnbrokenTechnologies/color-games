@@ -15,6 +15,13 @@
       "when": 1791390791742,
       "tag": "0001_staff_tools_leaderboard",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791562031211,
+      "tag": "0002_credit_wallet",
+      "breakpoints": true
     }
   ]
 }
